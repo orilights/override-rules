@@ -8,7 +8,7 @@
 
 * 集成 [SukkaW/Surge](https://github.com/SukkaW/Surge)、[Cats-Team/AdRules](https://adrules.top/)、[秋风广告规则](https://awavenue.top/)、 [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) 等优质规则，兼容性强，覆盖面广。
 * 对于支持传入参数的客户端，如 SubStore，提供了如`adblock`、`grouptype`等多种参数，无须更改脚本文件即可通过传入参数改变脚本行为，随心定制输出。
-* 针对 Truth Social、E-Hentai、TikTok、加密货币等场景，新增专用分流规则，使用更方便。
+* 本 fork 移除了 12 个代理组。除广告规则外，原有专用分流规则一并移除，相关流量继续匹配后续规则。
 * 定期精简冗余规则，目录结构清晰，维护便捷。
 * 尽可能使用 [domain-list-community](https://github.com/v2fly/domain-list-community) 等社区维护列表 GeoSite/GeoIP，规则列表采用`rule-providers`引入，独立于配置文件订阅更新，即使不更新订阅分流规则也能与时俱进。
 * IP 规则默认添加 `no-resolve`，有效减少本地 DNS 解析，提升上网速度，防止 DNS 泄露。
@@ -101,11 +101,7 @@ https://raw.githubusercontent.com/powerfullz/override-rules/refs/heads/preview/c
 
 ### 关于部分特殊代理组的说明
 
-**静态资源**：包含所有常见静态资源 CDN 域名、对象存储域名。大部分网站的静态资源（如图片、视频、音频、字体、JS、CSS）都有独立域名、不设置风控措施、不设置鉴权，这些静态资源可以使用 IP 不一定干净（例如 IDC 类 IP）、但是带宽更大、延时更低、而且有和大部分主流 CDN（如 Cloudflare、Akamai、Fastly、EdgeCast）在 IXP 有互联的网络出口。一般就实践经验来看，在正常上网中这部分域名产生的流量占据约 70% 左右。如果你在使用商业性质的远端策略服务提供商、且该服务上提供了低倍率节点，你可以将这部分域名分流至低倍率节点以节省流量。检测到「低倍率节点」组时，本组会自动将其置于候选首位，其余候选保持正常顺序。[^fn1]
-
-[^fn1]: 来源：[我有特别的 Surge 配置和使用技巧](https://blog.skk.moe/post/i-have-my-unique-surge-setup/)
-
-**搜狗输入**：默认放行，作用是避免搜狗输入法将你输入的每一个字符自动收集并通过`get.sogou.com/q`等域名回传。隐私担忧者可以将其设置为`REJECT`，开启后会影响搜狗输入法账号同步、词库更新、问题反馈，但语音输入等其他功能可以正常使用。
+启用去广告时，广告规则直接使用 `REJECT`。设置 `adblock=0` 可关闭去广告。
 
 ~~**Play 商店修复**：~~ 修复国行设备因使用`services.googleapis.cn`域名导致的 Google Play 下载应用时的「等待中…」问题。详见：[「Google Play 商店的国内 CDN：从密码学入门到分流策略优化」](https://blog.l3zc.com/2025/03/chinese-cdn-used-by-playstore/)，已经是默认行为。
 
