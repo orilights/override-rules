@@ -42,14 +42,14 @@ describe("buildRules", () => {
 
 	it("adblock=0 时不包含任何广告拦截规则", () => {
 		const rules = buildRules({ quicEnabled: true, hasTailscale: false, adblockSource: 0 });
-		assert.ok(!rules.some((rule) => rule.includes("广告拦截")));
+		assert.ok(!rules.some((rule) => /^RULE-SET,(ADBlock|AdditionalFilter),/.test(rule)));
 	});
 
 	it("adblock>0 时统一引用 ADBlock 与 AdditionalFilter", () => {
 		for (const adblockSource of [1, 2, 3] as const) {
 			const rules = buildRules({ quicEnabled: true, hasTailscale: false, adblockSource });
-			assert.ok(rules.includes("RULE-SET,ADBlock,广告拦截"));
-			assert.ok(rules.includes("RULE-SET,AdditionalFilter,广告拦截"));
+			assert.ok(rules.includes("RULE-SET,ADBlock,REJECT"));
+			assert.ok(rules.includes("RULE-SET,AdditionalFilter,REJECT"));
 		}
 	});
 });

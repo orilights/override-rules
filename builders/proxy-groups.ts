@@ -65,7 +65,7 @@ function buildServiceGroups(ctx: GroupBuildContext): ProxyGroup[] {
 	);
 }
 
-/** 尾部固定代理组：Tailscale、广告拦截、Final、自动选择、故障转移。 */
+/** 尾部固定代理组：Tailscale、Final、自动选择、故障转移。 */
 function buildTailGroups(ctx: GroupBuildContext): Array<ProxyGroup | null> {
 	return [
 		ctx.nodes.hasTailscale
@@ -77,13 +77,6 @@ function buildTailGroups(ctx: GroupBuildContext): Array<ProxyGroup | null> {
 					true
 				)
 			: null,
-		selectGroup(
-			PROXY_GROUPS.AD_BLOCK,
-			ICONS.adBlock,
-			["REJECT", "REJECT-DROP", "DIRECT"],
-			false,
-			ctx.flags.adblockSource === 0
-		),
 		selectGroup(PROXY_GROUPS.FINAL, ICONS.final, [PROXY_GROUPS.SELECT, "DIRECT"]),
 		urlTestGroup(PROXY_GROUPS.AUTO, ICONS.auto, ctx.lists.defaultFallback),
 		fallbackGroup(PROXY_GROUPS.FALLBACK, ICONS.fallback, ctx.lists.defaultFallback),

@@ -93,16 +93,9 @@ describe("assembleConfig", () => {
 
 		// 服务组也直接使用展平节点，不再引用「选择代理」。
 		assert.deepEqual(group(result, PROXY_GROUPS.GOOGLE)?.proxies, ["NodeA", "NodeB", "DIRECT"]);
-		assert.deepEqual(group(result, PROXY_GROUPS.FINANCE)?.proxies, ["DIRECT", "NodeA", "NodeB"]);
-		// 没有低倍率组时，静态资源组保持正常顺序。
-		assert.deepEqual(group(result, PROXY_GROUPS.STATIC_RESOURCES)?.proxies, [
-			"NodeA",
-			"NodeB",
-			"DIRECT",
-		]);
 	});
 
-	it("存在低倍率组时静态资源组优先使用低倍率节点", () => {
+	it("存在低倍率组时保留谷歌服务组候选顺序", () => {
 		const result = run(
 			{},
 			{
@@ -116,15 +109,6 @@ describe("assembleConfig", () => {
 			}
 		);
 
-		assert.deepEqual(group(result, PROXY_GROUPS.STATIC_RESOURCES)?.proxies, [
-			PROXY_GROUPS.LOW_COST,
-			PROXY_GROUPS.SELECT,
-			"香港节点",
-			"美国节点",
-			PROXY_GROUPS.MANUAL,
-			"DIRECT",
-		]);
-		// 其他服务组仍保持正常顺序，低倍率组只移动一次。
 		assert.deepEqual(group(result, PROXY_GROUPS.GOOGLE)?.proxies, [
 			PROXY_GROUPS.SELECT,
 			"香港节点",
@@ -135,15 +119,9 @@ describe("assembleConfig", () => {
 		]);
 	});
 
-	it("展平模式下静态资源组同样优先使用低倍率节点", () => {
+	it("展平模式下保留谷歌服务组候选顺序", () => {
 		const result = run({}, { proxies: [{ name: "NodeA" }, { name: "NodeB 0.2x 大流量" }] });
 
-		assert.deepEqual(group(result, PROXY_GROUPS.STATIC_RESOURCES)?.proxies, [
-			PROXY_GROUPS.LOW_COST,
-			"NodeA",
-			"NodeB 0.2x 大流量",
-			"DIRECT",
-		]);
 		assert.deepEqual(group(result, PROXY_GROUPS.GOOGLE)?.proxies, [
 			"NodeA",
 			"NodeB 0.2x 大流量",
@@ -161,7 +139,6 @@ describe("assembleConfig", () => {
 		assert.deepEqual(group(result, PROXY_GROUPS.AUTO)?.proxies, ["DIRECT"]);
 		assert.deepEqual(group(result, PROXY_GROUPS.FALLBACK)?.proxies, ["DIRECT"]);
 		assert.deepEqual(group(result, PROXY_GROUPS.GOOGLE)?.proxies, ["DIRECT"]);
-		assert.deepEqual(group(result, PROXY_GROUPS.FINANCE)?.proxies, ["DIRECT"]);
 
 		for (const item of groups) {
 			if (item.proxies) {
@@ -179,10 +156,6 @@ describe("assembleConfig", () => {
 		assert.deepEqual(group(result, PROXY_GROUPS.FALLBACK)?.proxies, [PROXY_GROUPS.LANDING]);
 		assert.equal(group(result, PROXY_GROUPS.MANUAL), undefined);
 		assert.deepEqual(group(result, PROXY_GROUPS.GOOGLE)?.proxies, [PROXY_GROUPS.LANDING, "DIRECT"]);
-		assert.deepEqual(group(result, PROXY_GROUPS.FINANCE)?.proxies, [
-			"DIRECT",
-			PROXY_GROUPS.LANDING,
-		]);
 	});
 
 	it("展平 + regex 时前置代理仍显式排除落地节点", () => {
@@ -209,11 +182,6 @@ describe("assembleConfig", () => {
 		assert.equal(google?.["include-all"], true);
 		assert.equal(google?.["exclude-filter"], "^(?:落地A)$");
 		assert.deepEqual(google?.proxies, [PROXY_GROUPS.LANDING, PROXY_GROUPS.LOW_COST, "DIRECT"]);
-		assert.deepEqual(group(result, PROXY_GROUPS.FINANCE)?.proxies, [
-			"DIRECT",
-			PROXY_GROUPS.LANDING,
-			PROXY_GROUPS.LOW_COST,
-		]);
 	});
 
 	it("只有台湾时服务组不引用未生成的地区组", () => {
@@ -221,19 +189,14 @@ describe("assembleConfig", () => {
 		const allGroupNames = (result["proxy-groups"] ?? []).map((item) => item.name);
 
 		assert.ok(!allGroupNames.includes("台湾节点"));
-		assert.deepEqual(group(result, PROXY_GROUPS.BAHAMUT)?.proxies, ["台湾01", "台湾02", "DIRECT"]);
-		assert.deepEqual(group(result, PROXY_GROUPS.BILIBILI)?.proxies, ["DIRECT", "台湾01", "台湾02"]);
+		assert.deepEqual(group(result, PROXY_GROUPS.GOOGLE)?.proxies, ["台湾01", "台湾02", "DIRECT"]);
 	});
 
-	it("只有美国时 Truth Social 不引用未生成的地区组", () => {
+	it("只有美国时 谷歌服务组 不引用未生成的地区组", () => {
 		const result = run({}, { proxies: [{ name: "美国01" }, { name: "美国02" }] });
 
 		assert.ok(!(result["proxy-groups"] ?? []).some((item) => item.name === "美国节点"));
-		assert.deepEqual(group(result, PROXY_GROUPS.TRUTH_SOCIAL)?.proxies, [
-			"美国01",
-			"美国02",
-			"DIRECT",
-		]);
+		assert.deepEqual(group(result, PROXY_GROUPS.GOOGLE)?.proxies, ["美国01", "美国02", "DIRECT"]);
 	});
 
 	it("regex=true 时手动选择组使用 include-all，不枚举节点名称", () => {
@@ -365,20 +328,18 @@ describe("assembleConfig", () => {
 	it("引用同一份规则集与 Geo 数据源", () => {
 		const result = run({}, CONFIG);
 		const providers = result["rule-providers"] ?? {};
-		assert.equal(providers.SogouInput, ruleSets.SogouInput);
-		assert.equal(providers.Weibo, ruleSets.Weibo);
+		assert.equal(providers.TikTok, ruleSets.TikTok);
+		for (const key of [
+			"Weibo",
+			"SogouInput",
+			"StaticResources",
+			"CDNResources",
+			"AdditionalCDNResources",
+			"EHentai",
+		])
+			assert.ok(!(key in providers));
 		assert.equal(result["geodata-mode"], true);
 		assert.ok(result["geox-url"]?.geoip);
-	});
-
-	it("adblock=0 时广告拦截组隐藏", () => {
-		const result = run({ adblock: "0" }, CONFIG);
-		assert.equal(group(result, PROXY_GROUPS.AD_BLOCK)?.hidden, true);
-	});
-
-	it("adblock>0 时广告拦截组可见", () => {
-		const result = run({ adblock: "2" }, CONFIG);
-		assert.equal(group(result, PROXY_GROUPS.AD_BLOCK)?.hidden, undefined);
 	});
 
 	it("adblock=0 时 rule-providers 不包含广告规则集", () => {
@@ -410,18 +371,30 @@ describe("assembleConfig", () => {
 		assert.equal(providers.ADBlock?.format, "mrs");
 		assert.ok("AdditionalFilter" in providers);
 	});
-
-	it("非 regex 模式下 Weibo 组不使用 include-all", () => {
-		const result = run({}, CONFIG);
-		const weibo = group(result, PROXY_GROUPS.WEIBO);
-		assert.equal(weibo?.["include-all"], undefined);
-		assert.ok(weibo?.proxies !== undefined);
-		assert.ok(weibo?.proxies?.length);
-	});
-
-	it("regex 模式下 Weibo 组使用 include-all", () => {
-		const result = run({ regex: "true" }, CONFIG);
-		const weibo = group(result, PROXY_GROUPS.WEIBO);
-		assert.equal(weibo?.["include-all"], true);
+	it("不同模式下均不生成已移除的代理组或引用", () => {
+		const removed = [
+			"静态资源",
+			"加密货币",
+			"金融服务",
+			"哔哩哔哩",
+			"巴哈姆特",
+			"Twitch",
+			"新浪微博",
+			"Truth Social",
+			"搜狗输入法",
+			"广告拦截",
+			"E-Hentai",
+			"PikPak网盘",
+		];
+		for (const regex of ["true", "false"]) {
+			for (const adblock of ["0", "1", "2", "3"]) {
+				const result = run({ regex, adblock }, CONFIG);
+				for (const name of removed) {
+					assert.equal(group(result, name), undefined);
+					assert.ok(!result.rules?.some((rule) => rule.split(",").includes(name)));
+					assert.ok(!result["proxy-groups"]?.some((g) => g.proxies?.includes(name)));
+				}
+			}
+		}
 	});
 });
