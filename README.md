@@ -8,7 +8,7 @@
 
 * 集成 [SukkaW/Surge](https://github.com/SukkaW/Surge)、[Cats-Team/AdRules](https://adrules.top/)、[秋风广告规则](https://awavenue.top/)、 [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) 等优质规则，兼容性强，覆盖面广。
 * 对于支持传入参数的客户端，如 SubStore，提供了如`adblock`、`grouptype`等多种参数，无须更改脚本文件即可通过传入参数改变脚本行为，随心定制输出。
-* 本 fork 移除了 12 个代理组。除广告规则外，原有专用分流规则一并移除，相关流量继续匹配后续规则。
+* 本 fork 移除了包括 Netflix、TikTok、Twitter 和 Spotify 在内的 16 个代理组。除广告规则外，原有专用分流规则一并移除，相关流量继续匹配后续规则。
 * 定期精简冗余规则，目录结构清晰，维护便捷。
 * 尽可能使用 [domain-list-community](https://github.com/v2fly/domain-list-community) 等社区维护列表 GeoSite/GeoIP，规则列表采用`rule-providers`引入，独立于配置文件订阅更新，即使不更新订阅分流规则也能与时俱进。
 * IP 规则默认添加 `no-resolve`，有效减少本地 DNS 解析，提升上网速度，防止 DNS 泄露。
