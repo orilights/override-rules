@@ -154,7 +154,7 @@ flowchart TD
 - `grouptype=1`（`url-test`）；若未指定 `grouptype`，仍兼容旧的 `loadbalance` 参数；
 - `fakeip=true`；
 - `threshold=2`，少于两个节点的地区不会生成地区组；过滤后不足 2 个地区时整体展平；
-- `adblock=3`（AWAvenue 去广告规则）；
+- `adblock=0`（默认关闭，仅显式设置为 1、2 或 3 时开启）；
 - `udp=1`（保持节点 `udp` 字段原样，不注入也不改写）；
 - `ipv6`、`full`、`keepalive`、`quic`、`regex`、`tun` 默认关闭。
 
