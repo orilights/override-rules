@@ -20,7 +20,7 @@ const QURE = `${CDN_URL}/gh/Koolson/Qure@master/IconSet/Color`;
  * 将「香港 / 台湾 / 美国」这类会被别处判断的地区定义为常量，
  * 避免在 `service-groups.ts` 等处硬编码字符串导致重命名时静默失效。
  */
-export const COUNTRY_KEYS = {
+const COUNTRY_KEYS = {
 	hongKong: "香港",
 	taiwan: "台湾",
 	unitedStates: "美国",
