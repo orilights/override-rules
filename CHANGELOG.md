@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.10.9](https://github.com/powerfullz/override-rules/compare/src-v2.10.8...src-v2.10.9) (2026-12-22)
+
+
+### Documentation
+
+- Update removed proxy groups ([362775b](https://github.com/powerfullz/override-rules/commit/362775bf078d937b6904343db1f329bd1ca17911))
+
+
+### Features
+
+- Remove Netflix, TikTok, Twitter and Spotify proxy groups and rules ([97848cf](https://github.com/powerfullz/override-rules/commit/97848cf5e41a3e551c72248206fb0481caba5e75))
 ## [2.10.8](https://github.com/powerfullz/override-rules/compare/src-v2.10.7...src-v2.10.8) (2026-12-22)
 
 
