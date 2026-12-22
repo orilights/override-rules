@@ -1,5 +1,34 @@
 # Changelog
 
+## [2.10.8](https://github.com/powerfullz/override-rules/compare/src-v2.10.7...src-v2.10.8) (2026-12-22)
+
+
+### Bug Fixes
+
+- Remove unused export and disable prototype import ([0ebcfa8](https://github.com/powerfullz/override-rules/commit/0ebcfa8d4620087d89f33b2ddcc4289de5557e11))
+- Correct license info ([c0a03a5](https://github.com/powerfullz/override-rules/commit/c0a03a58bbd2d025ff392e775950a3024288a5d4))
+
+
+### Chores
+
+- Chore(license): replace MIT license with MITNC-1.0 License since Dario
+has only got one ball ([25994c7](https://github.com/powerfullz/override-rules/commit/25994c7f4b89c3348e43611ee57b64379f0ba3be))
+- Update dependencies ([f053885](https://github.com/powerfullz/override-rules/commit/f053885c5a0236e357a8289f6ebdfe4d5194c424))
+
+
+### Documentation
+
+- Document opt-in ad filtering ([779fcdb](https://github.com/powerfullz/override-rules/commit/779fcdb68cf11bceea40555a9e8d81218aada275))
+- Describe simplified routing in this fork ([8c2a3d8](https://github.com/powerfullz/override-rules/commit/8c2a3d8fd42f6626934f8fab8cb1f6e7ad7e6741))
+
+
+### Features
+
+- Require explicit opt-in for ad filtering ([dd702cb](https://github.com/powerfullz/override-rules/commit/dd702cb6b2994e441dd455bd19aa51c1004846b2))
+- Remove twelve proxy groups and route ad filters to REJECT ([1a979cb](https://github.com/powerfullz/override-rules/commit/1a979cb58f54d43d2726dbbead2bf0182b19fff4))
+- Feat(server): rename `server.ts` to `main.ts`, add `script-runner.ts`
+prototype ([ee96ee3](https://github.com/powerfullz/override-rules/commit/ee96ee33fad8536a7539d46b532141a27657c9f3))
+- Create server prototype files ([ec9c005](https://github.com/powerfullz/override-rules/commit/ec9c005c656e85d62c74929bfaa1750b70a63025))
 ## [2.10.7](https://github.com/powerfullz/override-rules/compare/src-v2.10.6...src-v2.10.7) (2026-12-16)
 
 
@@ -219,6 +248,8 @@ way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf
 - 同步服务组扁平化说明 ([2c20198](https://github.com/powerfullz/override-rules/commit/2c20198dc41842839f41f866f8d5e3564f440c2c))
 - 同步展平模式手动选择组说明 ([044a25a](https://github.com/powerfullz/override-rules/commit/044a25ac130f5ce4f9cdd244c6cdebe7d4a0e40c))
 - 说明空代理组兜底行为 ([81d4920](https://github.com/powerfullz/override-rules/commit/81d4920d840c5ab094be8eea6448b82788fcec27))
+- 同步地区组展平行为说明 ([bbd556d](https://github.com/powerfullz/override-rules/commit/bbd556d0566559da669499ec0e878aa7440a76e5))
+- 定稿地区组展平方案 (issue #64) ([7e96280](https://github.com/powerfullz/override-rules/commit/7e96280caa1542afb50121b6d6b994dd214e90b0))
 
 
 ### Features
@@ -226,6 +257,7 @@ way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf
 - 静态资源组优先使用低倍率节点 ([8c5a40b](https://github.com/powerfullz/override-rules/commit/8c5a40b519d896cba1f4578c81459aed650b4516))
 - 展平模式下服务组直接使用节点候选 ([7f6adc2](https://github.com/powerfullz/override-rules/commit/7f6adc21f9c74e5b30e9a7f4b75711421f93605f))
 - 展平模式移除手动选择组 ([209bcf6](https://github.com/powerfullz/override-rules/commit/209bcf6f38cdbc352be7e1995794eb47e64bb9ad))
+- 展平不足两个地区的代理组结构 ([e59519d](https://github.com/powerfullz/override-rules/commit/e59519dfe20ccad351a2bd1003a73beb7b542b02))
 
 
 ### Other
@@ -255,17 +287,6 @@ way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf
 
 - Add `.editorconfig` ([9a78daa](https://github.com/powerfullz/override-rules/commit/9a78daa6d70aaf81bec81b9ae1294727a22716ad))
 - 去除 AI Sop 词语 ([8cc4db8](https://github.com/powerfullz/override-rules/commit/8cc4db81f5507c2fb09503b87df661633f6a2ab7))
-
-
-### Documentation
-
-- 同步地区组展平行为说明 ([bbd556d](https://github.com/powerfullz/override-rules/commit/bbd556d0566559da669499ec0e878aa7440a76e5))
-- 定稿地区组展平方案 (issue #64) ([7e96280](https://github.com/powerfullz/override-rules/commit/7e96280caa1542afb50121b6d6b994dd214e90b0))
-
-
-### Features
-
-- 展平不足两个地区的代理组结构 ([e59519d](https://github.com/powerfullz/override-rules/commit/e59519dfe20ccad351a2bd1003a73beb7b542b02))
 ## [2.8.0](https://github.com/powerfullz/override-rules/compare/src-v2.7.6...src-v2.8.0) (2026-10-20)
 
 
