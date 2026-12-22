@@ -17,14 +17,6 @@ export const ruleSets = {
 		url: `${CDN_URL}/gh/217heidai/adblockfilters@main/rules/adblockmihomolite.yaml`,
 		path: "./ruleset/ADBlock.yaml",
 	},
-	TikTok: {
-		type: "http",
-		behavior: "classical",
-		format: "text",
-		interval: 86400,
-		url: `${CDN_URL}/gh/powerfullz/override-rules@master/ruleset/TikTok.list`,
-		path: "./ruleset/TikTok.list",
-	},
 	SteamFix: {
 		type: "http",
 		behavior: "classical",

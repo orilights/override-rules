@@ -58,28 +58,8 @@ export const serviceGroups: ServiceGroupDef[] = [
 		proxies: (ctx) => ctx.lists.defaultProxies,
 	},
 	{
-		name: PROXY_GROUPS.NETFLIX,
-		icon: ICONS.netflix,
-		proxies: (ctx) => ctx.lists.defaultProxies,
-	},
-	{
-		name: PROXY_GROUPS.TIKTOK,
-		icon: ICONS.tiktok,
-		proxies: (ctx) => ctx.lists.defaultProxies,
-	},
-	{
-		name: PROXY_GROUPS.SPOTIFY,
-		icon: ICONS.spotify,
-		proxies: (ctx) => ctx.lists.defaultProxies,
-	},
-	{
 		name: PROXY_GROUPS.TELEGRAM,
 		icon: ICONS.telegram,
-		proxies: (ctx) => ctx.lists.defaultProxies,
-	},
-	{
-		name: PROXY_GROUPS.TWITTER,
-		icon: ICONS.twitter,
 		proxies: (ctx) => ctx.lists.defaultProxies,
 	},
 ];

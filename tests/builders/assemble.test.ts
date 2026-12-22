@@ -328,8 +328,9 @@ describe("assembleConfig", () => {
 	it("引用同一份规则集与 Geo 数据源", () => {
 		const result = run({}, CONFIG);
 		const providers = result["rule-providers"] ?? {};
-		assert.equal(providers.TikTok, ruleSets.TikTok);
+		assert.equal(providers.SteamFix, ruleSets.SteamFix);
 		for (const key of [
+			"TikTok",
 			"Weibo",
 			"SogouInput",
 			"StaticResources",
@@ -382,6 +383,10 @@ describe("assembleConfig", () => {
 	});
 	it("不同模式下均不生成已移除的代理组或引用", () => {
 		const removed = [
+			"Netflix",
+			"TikTok",
+			"Twitter",
+			"Spotify",
 			"静态资源",
 			"加密货币",
 			"金融服务",

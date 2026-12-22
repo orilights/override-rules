@@ -22,11 +22,7 @@ export const PROXY_GROUPS = {
 	TAILSCALE: "Tailscale",
 	GITHUB: "Github",
 	YOUTUBE: "Youtube",
-	NETFLIX: "Netflix",
-	TIKTOK: "TikTok",
-	SPOTIFY: "Spotify",
 	TELEGRAM: "Telegram",
-	TWITTER: "Twitter",
 	GLOBAL: "GLOBAL",
 	FINAL: "Final",
 } as const;
