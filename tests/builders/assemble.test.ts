@@ -342,6 +342,15 @@ describe("assembleConfig", () => {
 		assert.ok(result["geox-url"]?.geoip);
 	});
 
+	it("未指定或传入非法 adblock 时不加载广告规则及规则集", () => {
+		for (const args of [{}, { adblock: "3abc" }, { adblock: "1.5" }, { adblock: "9" }]) {
+			const result = run(args, CONFIG);
+			const providers = result["rule-providers"] ?? {};
+			assert.ok(!("ADBlock" in providers));
+			assert.ok(!("AdditionalFilter" in providers));
+			assert.ok(!result.rules?.some((rule) => /^RULE-SET,(ADBlock|AdditionalFilter),/.test(rule)));
+		}
+	});
 	it("adblock=0 时 rule-providers 不包含广告规则集", () => {
 		const result = run({ adblock: "0" }, CONFIG);
 		const providers = result["rule-providers"] ?? {};

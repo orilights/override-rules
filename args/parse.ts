@@ -32,8 +32,9 @@ function parseGroupType(args: ScriptArgs): GroupType {
  * - 非法值回退为默认值。
  */
 function parseAdblockSource(args: ScriptArgs): AdblockSource {
-	const raw = parseNumber(args.adblock, ARG_DEFAULTS.adblockSource);
-	return raw === 0 || raw === 1 || raw === 2 || raw === 3 ? raw : ARG_DEFAULTS.adblockSource;
+	if (!/^[0-3]$/.test(String(args.adblock))) return ARG_DEFAULTS.adblockSource;
+	const raw = Number(args.adblock);
+	return raw as AdblockSource;
 }
 
 /**

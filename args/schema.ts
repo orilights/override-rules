@@ -23,7 +23,7 @@ export const ARG_DEFAULTS = {
 	// 启用 TUN 模式。
 	tunEnabled: false,
 	// 去广告规则来源：0=关闭，1=adrules.top，2=217heidai，3=AWAvenue。
-	adblockSource: 3,
+	adblockSource: 0,
 	// 节点 udp：0=关闭，1=跟随配置，2=强制开启。
 	forceUDP: 1,
 } as const;
